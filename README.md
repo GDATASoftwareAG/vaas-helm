@@ -234,6 +234,8 @@ In addition, Sentry will always behave as follows:
 
 ### Other values
 
+VaaS workload pods use preferred pod anti-affinity by default to spread replicas across nodes without preventing scheduling on a single-node cluster.
+
 <!-- tag::OtherValues[] -->
 
 | Parameter                                 | Description                                                                                           | Value                          |
@@ -284,16 +286,18 @@ In addition, Sentry will always behave as follows:
 | gateway.uploadUrl                         | URL for the upload service                                                                            | "http://localhost:8080/upload" |
 | gateway.podAnnotations                    | Annotations for pods                                                                                  | {}                             |
 | gateway.nodeSelector                      | Node labels for pod assignment                                                                        | {}                             |
-| gateway.affinity                          | Affinity settings for pods                                                                            | {}                             |
+| gateway.affinity                          | Affinity settings for pods                                                                            | pod anti-affinity               |
 | gateway.terminationGracePeriodSeconds     | Max time in seconds for scans to complete                                                             | 30                             |
 | gdscan.networkPolicy.enabled                  | Enable/Disable the default Network Policy                                                             | false                          |
 | gdscan.networkPolicy.ingressNSMatchLabels     | Labels to match to allow traffic from other namespaces                                                | {}                             |
 | gdscan.networkPolicy.ingressNSPodMatchLabels  | Pod labels to match to allow traffic from other namespaces                                            | {}                             |
 | gdscan.nodeSelector                       | gdscan node labels for pod assignment                                                                 | {}                             |
+| gdscan.affinity                           | Affinity settings for gdscan pods                                                                    | pod anti-affinity               |
 | gdscan.replicaCount                       | Number of replicas for the gdscan deployment                                                          | 1                              |
 | gdscan.terminationGracePeriodSeconds      | Max time in seconds for scans to complete. Set to same value as gateway.terminationGracePeriodSeconds | 30                             |
 | mini-identity-provider.nodeSelector       | mini-identity-provider Node labels for pod assignment                                                 | {}                             |
 | mini-identity-provider.ingress.className  | Class name for Ingress                                                                                | ""                             |
+| gdscan.autoUpdate.affinity                | Affinity settings for scanner updater pods                                                           | pod anti-affinity               |
 
 <!-- end::OtherValues[] -->
 
